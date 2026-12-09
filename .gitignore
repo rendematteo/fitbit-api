@@ -12,6 +12,11 @@ web/
 # 📄 Plan de entrenamiento personal
 docs/plan_10k_28nov.csv
 
+# Docs internos (personales) - no compartir
+docs/ESTADO_PROYECTO.md
+docs/GOOGLE_HEALTH_SETUP.md
+docs/RESUMEN.md
+
 # 🐍 Python
 __pycache__/
 *.pyc

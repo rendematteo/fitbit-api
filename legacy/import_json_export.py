@@ -36,7 +36,7 @@ sedentary_minutes-) se parsea pero no mapea a estas dos JSONL.
 python import_json_export.py
 
 Variables de entorno:
-  EXPORT_DIR         (default data\export_google_health)
+  EXPORT_DIR         (default data/export_google_health)
   HEALTH_LOCAL_LOG   (default actividades_google_health.jsonl)
   HEALTH_METRICS_LOG (default metricas_google_health.jsonl)
 
