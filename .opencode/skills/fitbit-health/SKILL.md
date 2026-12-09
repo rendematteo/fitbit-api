@@ -13,12 +13,11 @@ desde la raíz del repo.
 - Bajar datos de salud (pasos, km, sueño, FC, VO2max, peso, actividades).
 - Arreglar errores de auth (`invalid_grant`, `PermissionError`, `redirect_uri_mismatch`, 403, 404).
 - Correr o debuggear los scripts de `scripts/`.
-- Generar/regenerar los dashboards de `web/`.
 
 ## 🔐 Reglas de seguridad (OBLIGATORIAS)
 
 1. **Secretos** en `../.secrets/` (carpeta **hermana** del repo), NUNCA dentro.
-2. **NUNCA** commitear `data/`, `web/`, `.secrets/`, `token.json`,
+2. **NUNCA** commitear `data/`, `.secrets/`, `token.json`,
    `client_secret.json`, `sync_state.json`.
 3. **NUNCA** compartir credenciales por chat/email.
 4. Antes de cada commit: `git status --short` y verificar que no haya datos.
@@ -86,18 +85,6 @@ python scripts/check_and_download.py --with-heart-rate      # incluir heart-rate
 - Estado incremental en `../.secrets/sync_state.json`; merge por `name` (sin duplicados).
 - Datos → `data/descargas_google_health/*.json`.
 
-## Paso 4 — Reportes (HTML estático)
-
-```powershell
-python scripts/panel.py           # web/index.html — panel minimalista
-python scripts/plan_vs_real.py    # web/plan_vs_real.html — plan vs real
-python scripts/reporte_2_dias.py  # web/ultimos_2_dias.html — últimos 2 días
-python scripts/make_dashboard.py  # web/estadisticas.html — dashboard completo
-```
-
-- Todo estático: abrí el HTML en el navegador, no necesita servidor.
-- `web/` está gitignored (contiene datos personales).
-
 ## 🧪 Verificación rápida
 
 ```powershell
@@ -122,12 +109,11 @@ python scripts/check_and_download.py --test   # 1 llamada: valida credencial + A
 ## 📁 Dónde está qué
 
 - `src/api.py` — cliente REST (auth, `daily_rollup`, `list_daily`).
-- `src/paths.py` — rutas (`SECRETS_DIR`, `DATA_DIR`, `WEB_DIR`, `PLAN_CSV`).
-- `scripts/` — flujo actual (auth, sync, reportes).
-- `legacy/` — scripts viejos (Fitbit Web API, gRPC) — NO usar.
-- `run.ps1` — atajos (auth/sync/report/all/test).
+- `src/paths.py` — rutas (`SECRETS_DIR`, `DATA_DIR`).
+- `scripts/` — authorize_google_health.py, check_and_download.py.
+- `legacy/` — backfill desde export JSON (fallback) — NO usar en el día a día.
+- `run.ps1` — atajos (auth/sync/test).
 - `data/` — datos (gitignored).
-- `web/` — HTML generado (gitignored).
 - `../.secrets/` — credenciales (gitignored, fuera del repo).
 
 ## 🔗 Referencias

@@ -1,35 +1,26 @@
-# 🔐 Secretos — NUNCA commitar
+# Secretos - NUNCA commitar
 .secrets/
 token.json
 client_secret.json
 client_secret_web_backup.json
 fitbit_tokens.json
 
-# 📊 Datos personales — NUNCA subir a GitHub
+# Datos personales - NUNCA subir a GitHub
 data/
-web/
 
-# 📄 Plan de entrenamiento personal
-docs/plan_10k_28nov.csv
-
-# Docs internos (personales) - no compartir
-docs/ESTADO_PROYECTO.md
-docs/GOOGLE_HEALTH_SETUP.md
-docs/RESUMEN.md
-
-# 🐍 Python
+# Python
 __pycache__/
 *.pyc
 .venv/
 venv/
 env/
 
-# 🖥️ OS
+# OS
 .DS_Store
 Thumbs.db
 desktop.ini
 
-# 📝 Editores
+# Editores
 .vscode/
 .idea/
 *.swp
