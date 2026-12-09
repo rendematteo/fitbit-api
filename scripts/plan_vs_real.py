@@ -34,6 +34,10 @@ DAYS_ES = ["Lun", "Mar", "Mié", "Jue", "Vie", "Sáb", "Dom"]
 
 def parse_plan():
     sesiones = []
+    if not os.path.exists(PLAN_CSV):
+        print(f"⚠️  No encontré el plan de entrenamiento en: {PLAN_CSV}")
+        print("   Copiá tu plan (CSV) a esa ruta o salteá este reporte.")
+        raise SystemExit(0)
     with open(PLAN_CSV, encoding="utf-8") as f:
         for row in csv.DictReader(f):
             dia = row.get("Día", "").strip()
