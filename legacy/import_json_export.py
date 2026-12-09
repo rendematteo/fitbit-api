@@ -36,7 +36,7 @@ sedentary_minutes-) se parsea pero no mapea a estas dos JSONL.
 python import_json_export.py
 
 Variables de entorno:
-  EXPORT_DIR         (default C:\\Users\\R\\Downloads\\data-fitbit\\Google Health\\Global Export Data)
+  EXPORT_DIR         (default data\export_google_health)
   HEALTH_LOCAL_LOG   (default actividades_google_health.jsonl)
   HEALTH_METRICS_LOG (default metricas_google_health.jsonl)
 
@@ -51,7 +51,7 @@ from datetime import datetime
 
 EXPORT_DIR = os.environ.get(
     "EXPORT_DIR",
-    r"C:\Users\R\Downloads\data-fitbit\Google Health\Global Export Data",
+    os.path.join("data", "export_google_health"),
 )
 ACTIVITIES_LOG = os.environ.get("HEALTH_LOCAL_LOG", "actividades_google_health.jsonl")
 METRICS_LOG = os.environ.get("HEALTH_METRICS_LOG", "metricas_google_health.jsonl")

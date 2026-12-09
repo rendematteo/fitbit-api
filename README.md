@@ -64,3 +64,25 @@ fitbit-personal/
 - Secretos en `../.secrets/` (hermano del repo), **nunca** dentro.
 - `data/`, `web/`, `.secrets/` están **gitignored**: no se suben.
 - Ver [`AGENTS.md`](AGENTS.md) para el setup OAuth completo.
+
+## 🤝 Compartir con otras personas (Sonico, Cotis, etc.)
+
+El repo es **público**: <https://github.com/rendematteo/fitbit-api>
+
+Cada persona lo clona y usa **su propio** proyecto de Google Cloud (los datos
+son personales y el OAuth es por cuenta):
+
+```powershell
+git clone https://github.com/rendematteo/fitbit-api.git fitbit-personal
+cd fitbit-personal
+pip install -r requirements.txt
+
+.\run auth     # abre el navegador; usa SU client_secret.json en ../.secrets/
+.\run all      # baja SUS datos y genera SUS dashboards
+```
+
+- Pasos completos (crear el cliente OAuth, etc.): [`AGENTS.md`](AGENTS.md).
+- Para agentes IA: la skill [`.opencode/skills/fitbit-health/SKILL.md`](.opencode/skills/fitbit-health/SKILL.md).
+
+> ⚠️ **Nunca** compartas tu `client_secret.json` ni tu `token.json`. Cada uno
+> crea el suyo (5 min, ver `AGENTS.md` → Paso 3).
