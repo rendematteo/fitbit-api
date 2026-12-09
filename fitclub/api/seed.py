@@ -9,8 +9,8 @@ import httpx
 
 BASE = os.environ.get("CLUB_URL", "http://localhost:8000")
 EMAIL = os.environ.get("CLUB_EMAIL", "demo@fitclub.local")
-PASSWORD = os.environ.get("CLUB_PASSWORD", "renzo1234")
-NAME = os.environ.get("CLUB_NAME", "Renzo")
+PASSWORD = os.environ.get("CLUB_PASSWORD", "changeme")
+NAME = os.environ.get("CLUB_NAME", "Demo")
 TAKEOUT = os.environ.get("TAKEOUT_DIR", "/data/Google Health")
 
 FILES = [

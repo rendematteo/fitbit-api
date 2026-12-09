@@ -23,8 +23,8 @@ services:
       SECRET_KEY: ${SECRET_KEY:-cambieme-en-produccion}
       # para seed.py (backfill del export de Fitbit)
       CLUB_EMAIL: ${CLUB_EMAIL:-demo@fitclub.local}
-      CLUB_PASSWORD: ${CLUB_PASSWORD:-renzo1234}
-      CLUB_NAME: ${CLUB_NAME:-Renzo}
+      CLUB_PASSWORD: ${CLUB_PASSWORD:-changeme}
+      CLUB_NAME: ${CLUB_NAME:-Demo}
       TAKEOUT_DIR: ${TAKEOUT_DIR:-/data/Google Health}
     ports:
       - "8000:8000"
