@@ -1,7 +1,7 @@
 """
 fitbit_daily_sync.py — Sync diario e incremental de actividades de Fitbit → BigQuery.
 
-Pensado para el plan 10K (28/11/2026):
+Características:
 - Incremental: la ventana se calcula desde el último DATE(startTs) en BigQuery
   (el "estado" son los propios datos). Si falla un día, se recupera solo; no hay
   dependencia de "ayer fijo" ni de zona horaria del servidor (UTC).

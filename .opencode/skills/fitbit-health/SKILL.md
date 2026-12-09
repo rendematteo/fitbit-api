@@ -1,6 +1,6 @@
 ---
 name: Fitbit / Google Health Pipeline
-description: Runbook genérico para configurar, autorizar, sincronizar y generar dashboards con datos de Google Health API (ex-Fitbit). Usala cuando el usuario quiera bajar sus datos de salud, arreglar errores de autenticación (invalid_grant, PermissionError, redirect_uri_mismatch, 403, 404), correr los scripts de scripts/, o regenerar los reportes de web/.
+description: Runbook genérico para configurar, autorizar y sincronizar datos de Google Health API (ex-Fitbit) a JSON local. Usala cuando el usuario quiera bajar sus datos de salud o arreglar errores de autenticación (invalid_grant, PermissionError, redirect_uri_mismatch, 403, 404).
 ---
 
 # Fitbit / Google Health Pipeline
