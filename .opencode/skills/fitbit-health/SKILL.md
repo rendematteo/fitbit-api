@@ -80,6 +80,8 @@ python scripts/check_and_download.py --with-heart-rate      # incluir heart-rate
 
 - `heart-rate` (muestras crudas de 1 s) se **saltea por defecto**; los reportes usan
   `dailyRollUp` (acumulado diario).
+- `--skip X` **suma** saltos (no reemplaza el default): heart-rate sigue salteado
+  salvo `--with-heart-rate` o `--only heart-rate`.
 - `total-calories` solo soporta rollup/dailyRollup, **NO** list (devuelve 400). Es normal.
 - Estado incremental en `../.secrets/sync_state.json`; merge por `name` (sin duplicados).
 - Datos → `data/descargas_google_health/*.json`.

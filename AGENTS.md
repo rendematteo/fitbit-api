@@ -109,6 +109,9 @@ python scripts/make_dashboard.py  # dashboard completo
 > `heart-rate` (muestras crudas de 1 s, ~160 MB) **se saltea por defecto**. Los
 > reportes usan `dailyRollUp` (acumulado diario). Para incluirlo:
 > `python scripts/check_and_download.py --with-heart-rate`
+>
+> `--skip X` **suma** saltos (no desactiva el default): heart-rate solo se baja
+> con `--with-heart-rate` o `--only heart-rate`.
 
 ---
 

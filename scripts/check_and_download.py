@@ -158,7 +158,7 @@ def download(creds, out_dir, since, only=None, full=False, skip=None):
     print(f"\n⬇️  Bajando a: {out_dir}\n")
     state = load_state()
     resumen = {}
-    skip = set(skip or [])
+    skip = set(skip) if skip is not None else set(DEFAULT_SKIP)
     tipos = [t for t in (only or DATA_TYPES) if t not in skip]
     if skip:
         print(f"  ⏭️  Salteando: {', '.join(sorted(skip))}")
@@ -224,6 +224,19 @@ def download(creds, out_dir, since, only=None, full=False, skip=None):
     print(f"📁 Todo en: {out_dir}")
 
 
+def compute_skip(only=None, extra_skip=None, with_heart_rate=False):
+    """Data types a saltear. heart-rate SIEMPRE se saltea salvo pedido
+    explícito (--with-heart-rate o --only heart-rate)."""
+    skip = set(DEFAULT_SKIP)
+    if only and "heart-rate" in only:
+        skip.discard("heart-rate")
+    if extra_skip:
+        skip |= set(extra_skip)          # --skip SUMA al default, no lo reemplaza
+    if with_heart_rate:
+        skip.discard("heart-rate")
+    return sorted(skip)
+
+
 def main():
     ap = argparse.ArgumentParser(
         description="Probar credencial + Google Health API y bajar datos (sin Docker)"
@@ -232,19 +245,15 @@ def main():
     ap.add_argument("--reauth", action="store_true", help="re-autorizar aunque haya token")
     ap.add_argument("--since", help="bajar solo desde YYYY-MM-DD")
     ap.add_argument("--only", nargs="+", help="bajar solo estos data types")
-    ap.add_argument("--skip", nargs="+", help="data types a saltear (default: heart-rate)")
+    ap.add_argument("--skip", nargs="+", help="data types EXTRA a saltear (heart-rate se saltea siempre salvo --with-heart-rate o --only heart-rate)")
     ap.add_argument("--with-heart-rate", action="store_true", help="incluir heart-rate (~160 MB de muestras de 1 s)")
     ap.add_argument("--full", action="store_true", help="bajar TODO el historial")
     ap.add_argument("--out", default=None, help="carpeta de descarga")
     args = ap.parse_args()
 
-    # heart-rate (muestras crudas de 1 s, ~160 MB) se saltea salvo que se pida.
-    if args.skip is not None:
-        skip = args.skip
-    elif args.only or args.with_heart_rate:
-        skip = []
-    else:
-        skip = list(DEFAULT_SKIP)
+    # heart-rate (muestras crudas de 1 s, ~160 MB) NUNCA se baja por defecto.
+    # Solo se incluye si se pide explícito: --with-heart-rate o --only heart-rate.
+    skip = compute_skip(args.only, args.skip, args.with_heart_rate)
 
     out_dir = args.out or DATA_DIR
 
